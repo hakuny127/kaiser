@@ -78,12 +78,12 @@ public class PacketEventsEspManager extends PacketListenerAbstract implements Es
 
         boolean shouldGlow = shouldViewerSeeGlow(viewer, targetUuid);
 
-        List<EntityData<?>> original = wrapper.getEntityMetadata();
+        List<EntityData> original = wrapper.getEntityMetadata();
         if (original == null || original.isEmpty()) return;
 
-        List<EntityData<?>> updated = null;
+        List<EntityData> updated = null;
         for (int i = 0; i < original.size(); i++) {
-            EntityData<?> data = original.get(i);
+            EntityData data = original.get(i);
             if (data.getIndex() == 0 && data.getValue() instanceof Byte flags) {
                 byte newFlags = shouldGlow
                         ? (byte) (flags | GLOWING_FLAG)
@@ -91,7 +91,7 @@ public class PacketEventsEspManager extends PacketListenerAbstract implements Es
 
                 if (newFlags != flags) {
                     updated = new ArrayList<>(original);
-                    updated.set(i, new EntityData<>(0, EntityDataTypes.BYTE, newFlags));
+                    updated.set(i, new EntityData(0, EntityDataTypes.BYTE, newFlags));
                 }
                 break;
             }
@@ -114,8 +114,8 @@ public class PacketEventsEspManager extends PacketListenerAbstract implements Es
         boolean shouldGlow = shouldViewerSeeGlow(viewer, target.getUniqueId());
         byte flags = computeEntityFlags(target, shouldGlow);
 
-        List<EntityData<?>> dataList = new ArrayList<>(1);
-        dataList.add(new EntityData<>(0, EntityDataTypes.BYTE, flags));
+        List<EntityData> dataList = new ArrayList<>(1);
+        dataList.add(new EntityData(0, EntityDataTypes.BYTE, flags));
 
         WrapperPlayServerEntityMetadata packet = new WrapperPlayServerEntityMetadata(target.getEntityId(), dataList);
         PacketEvents.getAPI().getPlayerManager().sendPacketSilently(viewer, packet);
