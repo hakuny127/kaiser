@@ -10,10 +10,10 @@
     <packaging>jar</packaging>
 
     <name>TeamPlugin</name>
-    <description>Unified Dialog Team Panel, Team Capacity, Invite/Join-Request Approval, Team-Only Color ESP, Team Compass, Enemy Head Drop &amp; OP Admin Panel for Paper 26.3</description>
+    <description>Unified Dialog Team Panel, Team Capacity, Invite/Join-Request Approval, Team-Only Color ESP, Team Compass, Enemy Head Drop &amp; OP Admin Panel</description>
 
     <properties>
-        <java.version>25</java.version>
+        <java.version>21</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
@@ -32,8 +32,7 @@
         <dependency>
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>
-            <!-- Paper 저장소의 정확한 세부 버전(예: 26.3.1-R0.1-SNAPSHOT)이 다를 경우 아래 줄만 수정하세요 -->
-            <version>26.3-R0.1-SNAPSHOT</version>
+            <version>1.21.8-R0.1-SNAPSHOT</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
