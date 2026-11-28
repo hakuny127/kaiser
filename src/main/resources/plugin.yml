@@ -1,7 +1,7 @@
 name: TeamPlugin
 version: '${project.version}'
 main: com.kaiser.teamplugin.TeamPlugin
-api-version: '26.3'
+api-version: '1.21'
 softdepend: [packetevents]
 description: 통합 Dialog 팀 패널, 팀 정원, 초대/입장요청 수락 시스템, 아군 전용 ESP, 팀 나침반, 적 머리 드롭, OP 관리자 패널
 
